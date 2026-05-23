@@ -1,0 +1,74 @@
+# 💰 Personal Finance App — Tech Stack
+
+## Overview
+A full-stack budgeting and personal finance application built with a modern, type-safe, TanStack-first architecture.
+
+---
+
+## Stack
+
+| Layer | Technology | Purpose |
+|---|---|---|
+| **Frontend Framework** | TanStack Start | SSR, file-based routing, server functions |
+| **Language** | TypeScript | End-to-end type safety |
+| **Styling** | Tailwind CSS + shadcn/ui | UI components and design system |
+| **Backend / Database** | Supabase (Postgres) | Database, auth, RLS, realtime |
+| **Data Fetching** | TanStack Query | Server state, caching, background sync |
+| **Data Tables** | TanStack Table | Transactions list, projection table |
+| **Charts** | Recharts | Spending breakdowns, projection charts |
+| **Bank Sync** | Plaid | Bank account linking and transaction sync |
+| **Payments** | Stripe | Subscription billing |
+| **Hosting** | Vercel | Deployment, edge functions |
+| **Mobile (future)** | React Native / Expo | iOS and Android |
+
+---
+
+## Key Decisions & Rationale
+
+### TanStack Start (over Next.js)
+- Native home for TanStack Query, TanStack Table, and TanStack Router — no adapter layers needed
+- File-based routing maps cleanly to finance app views (`/dashboard`, `/transactions`, `/budgets`, `/accounts`)
+- Full-stack server functions keep sensitive operations (Plaid, Stripe, Supabase service role) server-side
+- End-to-end type safety from database → server function → component
+
+### Tailwind CSS + shadcn/ui
+- shadcn/ui is purpose-built for Tailwind — components use utility classes natively
+- Copy-paste component model means full ownership of UI code, no black-box library to fight
+- Easily themeable for a polished finance dashboard aesthetic
+
+### Supabase
+- Managed Postgres with Row Level Security (RLS) — critical for multi-user financial data isolation
+- Built-in auth (email, OAuth) reduces setup overhead
+- Realtime subscriptions useful for live balance/transaction updates
+- Supabase Storage available for receipt/document uploads in the future
+
+### TanStack Query
+- Pairs seamlessly with TanStack Start's server functions
+- Handles background refetching, stale-while-revalidate, and optimistic updates out of the box
+- Keeps server state (transactions, budgets, accounts) cleanly separated from UI state
+
+### TanStack Table
+- Headless — fully controllable with Tailwind + shadcn/ui styling
+- Handles sorting, filtering, pagination, and virtualization for large transaction lists
+- Type-safe column definitions
+
+### Plaid
+- Industry standard for bank account linking and transaction sync
+- Supports thousands of financial institutions
+- Webhooks enable real-time transaction updates
+
+### Stripe
+- Subscription billing for potential freemium / premium tiers
+- Handles invoicing, failed payments, and customer portal out of the box
+
+### Vercel
+- First-class support for TanStack Start deployments
+- Edge functions for low-latency API routes
+- Easy environment variable and preview deployment management
+
+---
+
+## Future Considerations
+- **React Native / Expo** — shared business logic and types with the web app via a monorepo (Turborepo)
+- **Turborepo** — monorepo tooling to share types, utils, and Supabase client across web and mobile
+- **Receipt scanning** — Supabase Storage + OCR (e.g., Google Vision) for manual transaction enrichment
